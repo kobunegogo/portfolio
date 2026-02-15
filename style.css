@@ -1,0 +1,888 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    Meiryo, sans-serif;
+  color: #e0e6ed;
+  background: #0a0a1a;
+  overflow-x: hidden;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+/* --- 空（グラデーション） --- */
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #050510 0%,
+    #0a0e2a 25%,
+    #0f1b4d 45%,
+    #1a2a6c 58%,
+    #2e4a8a 68%,
+    #d4785c 85%,
+    #e8a87c 92%,
+    #f0c89a 100%
+  );
+}
+
+/* --- 星 --- */
+.hero__stars {
+  position: absolute;
+  inset: 0 0 40% 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 25% 8%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(
+      1.5px 1.5px at 40% 22%,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    ),
+    radial-gradient(1px 1px at 55% 5%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 70% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(
+      1.5px 1.5px at 85% 12%,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(1px 1px at 15% 35%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 50% 30%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 78% 28%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 92% 6%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 33% 42%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(
+      1.5px 1.5px at 62% 38%,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+/* twinkle は brightness で表現し、opacity は JS が制御 */
+@keyframes twinkle {
+  0% {
+    filter: brightness(0.6);
+  }
+  100% {
+    filter: brightness(1.4);
+  }
+}
+
+/* --- 太陽 --- */
+.hero__sun {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fff8e0, #ffd060 40%, #f0a030);
+  box-shadow:
+    0 0 30px 10px rgba(255, 200, 60, 0.4),
+    0 0 60px 20px rgba(255, 160, 40, 0.2),
+    0 0 100px 40px rgba(255, 120, 30, 0.1);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+/* --- 月 --- */
+.hero__moon {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #f5f3e8, #e0dcc8 60%, #c8c4b0);
+  box-shadow:
+    0 0 15px 5px rgba(220, 218, 200, 0.25),
+    0 0 40px 10px rgba(200, 198, 180, 0.12);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+/* --- 海 --- */
+.hero__sea {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(180deg, #0c1a3d 0%, #091230 40%, #060e28 100%);
+}
+
+/* --- 波 --- */
+.hero__wave {
+  position: absolute;
+  top: -30px;
+  left: -5%;
+  width: 110%;
+  height: 60px;
+  border-radius: 50% 50% 0 0;
+}
+
+.hero__wave--1 {
+  background: rgba(12, 26, 61, 0.6);
+  animation: wave 6s ease-in-out infinite;
+}
+
+.hero__wave--2 {
+  top: -20px;
+  background: rgba(12, 26, 61, 0.4);
+  animation: wave 8s ease-in-out infinite reverse;
+}
+
+.hero__wave--3 {
+  top: -10px;
+  background: rgba(12, 26, 61, 0.3);
+  animation: wave 10s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(15px) scaleY(1.3);
+  }
+}
+
+/* --- 水平線の光 --- */
+.hero__horizon-glow {
+  position: absolute;
+  bottom: 32%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 120px;
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 100%,
+    rgba(232, 168, 124, 0.35) 0%,
+    rgba(212, 120, 92, 0.15) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* --- 小舟 --- */
+.hero__boat {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero__boat svg {
+  width: 100%;
+  height: auto;
+  filter: brightness(0.2);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-50%) translateY(-4px) rotate(1deg);
+  }
+  75% {
+    transform: translateX(-50%) translateY(2px) rotate(-0.5deg);
+  }
+}
+
+/* --- テキストコンテンツ --- */
+.hero__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 15vh;
+  z-index: 10;
+  text-align: center;
+}
+
+.hero__subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  letter-spacing: 0.3em;
+  color: rgba(224, 230, 237, 0.8);
+  margin-bottom: 1rem;
+  animation: fadeUp 1.5s ease-out 0.3s both;
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: #e0e6ed;
+  text-shadow:
+    0 0 40px rgba(46, 74, 138, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: fadeUp 1.5s ease-out 0.6s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- スクロールインジケーター --- */
+.hero__scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeUp 1.5s ease-out 1.2s both;
+}
+
+.hero__scroll span {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(224, 230, 237, 0.5);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(224, 230, 237, 0.5), transparent);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.5;
+  }
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 768px) {
+  .hero__boat {
+    width: 90px;
+    bottom: 28%;
+  }
+
+  .hero__content {
+    padding-bottom: 18vh;
+  }
+
+  .hero__sea {
+    height: 30%;
+  }
+
+  .hero__horizon-glow {
+    bottom: 27%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__boat {
+    width: 70px;
+    bottom: 26%;
+  }
+
+  .hero__content {
+    padding-bottom: 20vh;
+  }
+
+  .hero__scroll {
+    bottom: 24px;
+  }
+}
+
+@media (min-height: 900px) {
+  .hero__boat {
+    width: 140px;
+  }
+}
+
+/* ===== About Section ===== */
+.about {
+  position: relative;
+  background: #0a0a1a;
+  padding: 100px 24px;
+}
+
+.about__inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about__title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #e0e6ed;
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.about__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(46, 74, 138, 0.6);
+  margin: 20px auto 0;
+}
+
+.about__body > p {
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  line-height: 2;
+  color: rgba(224, 230, 237, 0.75);
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.about__strengths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.about__strength {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(46, 74, 138, 0.2);
+  border-radius: 12px;
+  padding: 36px 24px;
+  text-align: center;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.about__strength:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(46, 74, 138, 0.4);
+}
+
+.about__strength-icon {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  color: rgba(46, 74, 138, 0.7);
+}
+
+.about__strength h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: #e0e6ed;
+  margin-bottom: 12px;
+}
+
+.about__strength p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(224, 230, 237, 0.6);
+}
+
+/* --- フェードインアニメーション --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- About レスポンシブ --- */
+@media (max-width: 768px) {
+  .about {
+    padding: 72px 20px;
+  }
+
+  .about__strengths {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about__br-desktop {
+    display: none;
+  }
+
+  .about__body > p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 56px 16px;
+  }
+
+  .about__title {
+    margin-bottom: 32px;
+  }
+
+  .about__body > p {
+    margin-bottom: 40px;
+  }
+}
+
+/* ===== Career Timeline Section ===== */
+.timeline {
+  position: relative;
+  background: #0a0a1a;
+  padding: 100px 24px;
+}
+
+.timeline__inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline__title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #e0e6ed;
+  margin-bottom: 64px;
+  position: relative;
+}
+
+.timeline__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(46, 74, 138, 0.6);
+  margin: 20px auto 0;
+}
+
+/* --- タイムラインリスト --- */
+.timeline__list {
+  list-style: none;
+  position: relative;
+  padding: 0;
+}
+
+/* 中央の縦ライン */
+.timeline__list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(46, 74, 138, 0.3);
+  transform: translateX(-50%);
+}
+
+/* --- 各アイテム --- */
+.timeline__item {
+  position: relative;
+  width: 50%;
+  padding: 0 40px 48px;
+}
+
+/* ノード（丸） */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0a0a1a;
+  border: 2px solid rgba(46, 74, 138, 0.6);
+  z-index: 1;
+}
+
+/* 奇数アイテム：左側 */
+.timeline__item:nth-child(odd) {
+  margin-left: 0;
+  text-align: right;
+}
+
+.timeline__item:nth-child(odd)::before {
+  right: -6px;
+}
+
+/* 偶数アイテム：右側 */
+.timeline__item:nth-child(even) {
+  margin-left: 50%;
+  text-align: left;
+}
+
+.timeline__item:nth-child(even)::before {
+  left: -6px;
+}
+
+/* --- 日付 --- */
+.timeline__date {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: rgba(46, 74, 138, 0.8);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* --- コンテンツ --- */
+.timeline__content h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #e0e6ed;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.timeline__content p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(224, 230, 237, 0.6);
+}
+
+/* --- タイムラインの船 --- */
+.timeline__boat {
+  position: sticky;
+  top: 50vh;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.timeline__boat svg {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: auto;
+}
+
+.boat-hull {
+  fill: rgba(46, 74, 138, 0.3);
+  stroke: rgba(46, 74, 138, 0.45);
+  stroke-width: 1;
+  transition:
+    fill 0.8s ease,
+    stroke 0.8s ease;
+}
+
+.boat-hull-line {
+  fill: none;
+  stroke: rgba(46, 74, 138, 0.25);
+  stroke-width: 1;
+  transition: stroke 0.8s ease;
+}
+
+.boat-oars {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.boat-oars line {
+  stroke: rgba(46, 74, 138, 0.45);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.boat-sail {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.boat-sail line {
+  stroke: rgba(46, 74, 138, 0.5);
+  stroke-width: 1.5;
+}
+
+.boat-sail polygon {
+  fill: rgba(46, 74, 138, 0.18);
+  stroke: rgba(46, 74, 138, 0.3);
+  stroke-width: 0.5;
+}
+
+.boat-deck {
+  fill: none;
+  stroke: rgba(46, 74, 138, 0.35);
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.boat-engine {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.boat-engine rect {
+  fill: rgba(46, 74, 138, 0.4);
+}
+
+/* 成長段階 */
+.boat--stage-1 .boat-oars {
+  opacity: 1;
+}
+
+.boat--stage-2 .boat-sail {
+  opacity: 1;
+}
+
+.boat--stage-3 .boat-sail {
+  opacity: 1;
+}
+.boat--stage-3 .boat-deck {
+  opacity: 1;
+}
+.boat--stage-3 .boat-hull {
+  fill: rgba(46, 74, 138, 0.4);
+  stroke: rgba(46, 74, 138, 0.55);
+}
+.boat--stage-3 .boat-hull-line {
+  stroke: rgba(46, 74, 138, 0.35);
+}
+
+.boat--stage-4 .boat-sail {
+  opacity: 1;
+}
+.boat--stage-4 .boat-deck {
+  opacity: 1;
+}
+.boat--stage-4 .boat-hull {
+  fill: rgba(46, 74, 138, 0.4);
+  stroke: rgba(46, 74, 138, 0.55);
+}
+.boat--stage-4 .boat-hull-line {
+  stroke: rgba(46, 74, 138, 0.35);
+}
+.boat--stage-4 .boat-engine {
+  opacity: 1;
+}
+
+/* --- Timeline レスポンシブ --- */
+@media (max-width: 768px) {
+  .timeline {
+    padding: 72px 20px;
+  }
+
+  .timeline__title {
+    margin-bottom: 48px;
+  }
+
+  /* ラインを左寄せ */
+  .timeline__list::before {
+    left: 16px;
+  }
+
+  .timeline__boat svg {
+    left: 16px;
+  }
+
+  .timeline__item,
+  .timeline__item:nth-child(odd),
+  .timeline__item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 40px 48px;
+    text-align: left;
+  }
+
+  .timeline__item::before,
+  .timeline__item:nth-child(odd)::before,
+  .timeline__item:nth-child(even)::before {
+    left: 10px;
+    right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    padding: 56px 16px;
+  }
+
+  .timeline__item,
+  .timeline__item:nth-child(odd),
+  .timeline__item:nth-child(even) {
+    padding-left: 40px;
+    padding-bottom: 32px;
+  }
+}
+
+/* ===== Projects Section ===== */
+.projects {
+  position: relative;
+  background: #0a0a1a;
+  padding: 100px 24px;
+}
+
+.projects__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.projects__title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #e0e6ed;
+  margin-bottom: 64px;
+  position: relative;
+}
+
+.projects__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(46, 74, 138, 0.6);
+  margin: 20px auto 0;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.projects__card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(46, 74, 138, 0.2);
+  border-radius: 12px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.projects__card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(46, 74, 138, 0.4);
+}
+
+.projects__card-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #e0e6ed;
+  margin-bottom: 12px;
+}
+
+.projects__card-desc {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(224, 230, 237, 0.6);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.projects__card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.projects__card-tech span {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: rgba(46, 74, 138, 0.9);
+  border: 1px solid rgba(46, 74, 138, 0.3);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+.projects__card-link {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: rgba(224, 230, 237, 0.7);
+  border: 1px solid rgba(46, 74, 138, 0.4);
+  border-radius: 6px;
+  padding: 8px 20px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.projects__card-link:hover {
+  background: rgba(46, 74, 138, 0.15);
+  border-color: rgba(46, 74, 138, 0.6);
+  color: #e0e6ed;
+}
+
+/* --- Projects レスポンシブ --- */
+@media (max-width: 768px) {
+  .projects {
+    padding: 72px 20px;
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects {
+    padding: 56px 16px;
+  }
+}

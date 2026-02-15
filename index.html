@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | 小さな舟でITの海へ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section class="hero">
+      <div class="hero__sky"></div>
+      <div class="hero__stars" aria-hidden="true"></div>
+      <div class="hero__sun" aria-hidden="true"></div>
+      <div class="hero__moon" aria-hidden="true"></div>
+      <div class="hero__sea">
+        <div class="hero__wave hero__wave--1"></div>
+        <div class="hero__wave hero__wave--2"></div>
+        <div class="hero__wave hero__wave--3"></div>
+      </div>
+      <div class="hero__boat" aria-hidden="true">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- マスト -->
+          <line
+            x1="100"
+            y1="20"
+            x2="100"
+            y2="120"
+            stroke="#1a1a2e"
+            stroke-width="3"
+          />
+          <!-- 帆 -->
+          <polygon
+            points="103,28 103,100 155,100"
+            fill="#1a1a2e"
+            opacity="0.9"
+          />
+          <polygon points="97,35 97,100 60,100" fill="#12122a" opacity="0.85" />
+          <!-- 船体 -->
+          <path d="M45,120 Q50,148 100,150 Q150,148 155,120 Z" fill="#1a1a2e" />
+          <!-- 船体ライン -->
+          <path
+            d="M55,128 Q100,142 145,128"
+            fill="none"
+            stroke="#0f0f24"
+            stroke-width="1.5"
+          />
+        </svg>
+      </div>
+      <div class="hero__horizon-glow"></div>
+      <div class="hero__content">
+        <p class="hero__subtitle">小さな舟で、ITの海へ。</p>
+        <h1 class="hero__title">PORTFOLIO</h1>
+        <div class="hero__scroll">
+          <span>Scroll</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about__inner">
+        <h2 class="about__title fade-in">小さな舟で、ITの海へ</h2>
+        <div class="about__body fade-in">
+          <p>
+            異業種で培った経験を胸に、IT業界という広大な海へ舟を漕ぎ出しました。<br />
+            未知の領域に飛び込む不安よりも、新しい技術に触れるワクワクが勝り、<br
+              class="about__br-desktop"
+            />
+            日々コードと向き合いながら、着実にスキルを積み重ねています。
+          </p>
+          <div class="about__strengths">
+            <div class="about__strength fade-in">
+              <span class="about__strength-icon">&#9875;</span>
+              <h3>継続力</h3>
+              <p>
+                毎日の学習を習慣化し、一歩ずつ前進。小さな積み重ねが大きな成長につながると信じています。
+              </p>
+            </div>
+            <div class="about__strength fade-in">
+              <span class="about__strength-icon">&#9978;</span>
+              <h3>計画性</h3>
+              <p>
+                目標から逆算してロードマップを設計。限られた時間の中でも効率よく学び、確実に成果を出します。
+              </p>
+            </div>
+            <div class="about__strength fade-in">
+              <span class="about__strength-icon">&#9733;</span>
+              <h3>挑戦心</h3>
+              <p>
+                「できない」を「まだできない」に変える姿勢で、新しい技術や課題に積極的に挑み続けます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline" id="timeline">
+      <div class="timeline__inner">
+        <h2 class="timeline__title fade-in">Career Timeline</h2>
+        <div class="timeline__boat boat--stage-0" aria-hidden="true">
+          <svg viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
+            <!-- 船体 -->
+            <path class="boat-hull" d="M16,48 Q20,58 30,60 Q40,58 44,48 Z" />
+            <path class="boat-hull-line" d="M21,52 Q30,55 39,52" />
+            <!-- オール -->
+            <g class="boat-oars">
+              <line x1="20" y1="46" x2="7" y2="35" />
+              <line x1="40" y1="46" x2="53" y2="35" />
+            </g>
+            <!-- マスト＋帆 -->
+            <g class="boat-sail">
+              <line x1="30" y1="46" x2="30" y2="14" />
+              <polygon points="32,16 32,44 47,44" />
+            </g>
+            <!-- 甲板ライン -->
+            <path class="boat-deck" d="M18,46 L42,46" />
+            <!-- エンジン -->
+            <g class="boat-engine">
+              <rect x="12" y="50" width="5" height="5" rx="1" />
+            </g>
+          </svg>
+        </div>
+        <ul class="timeline__list">
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2017.04 – 2023.07</div>
+            <div class="timeline__content">
+              <h3>総合職として新卒入社（塾講師・本部運営管理）</h3>
+              <p>
+                教室運営・指導業務・業務改善を担当。効率化の取り組みを通じて仕組みづくりへの関心を持つ。
+              </p>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2023.08 –</div>
+            <div class="timeline__content">
+              <h3>HTML / CSS、IT基礎知識学習開始</h3>
+              <p>独学でWeb技術とIT基礎知識の学習をスタート。</p>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2023.12 – 2024.02</div>
+            <div class="timeline__content">
+              <h3>職業訓練校入校</h3>
+              <p>C言語を中心にJava、SQLなどを体系的に学習。</p>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2024.01</div>
+            <div class="timeline__content">
+              <h3>C言語プログラミング能力認定試験 2級 合格</h3>
+              <p>ほぼ満点、１問ミスでした！</p>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2024.03</div>
+            <div class="timeline__content">
+              <h3>SES企業 入社</h3>
+              <p>IT業界への本格的なキャリアをスタート。</p>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2024.04 – 現在</div>
+            <div class="timeline__content">
+              <h3>車載ソフトウェア開発に従事（約2年）</h3>
+              <p>
+                テスト設計・評価業務を担当。仕様理解・コード読解力・品質意識を強化。
+              </p>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2025.03</div>
+            <div class="timeline__content">
+              <h3>基本情報技術者試験 合格</h3>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">2025.12</div>
+            <div class="timeline__content">
+              <h3>応用情報技術者試験 合格</h3>
+            </div>
+          </li>
+          <li class="timeline__item fade-in">
+            <div class="timeline__date">現在</div>
+            <div class="timeline__content">
+              <h3>フロントエンド技術の学習・ポートフォリオ制作に挑戦中</h3>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="projects__inner">
+        <h2 class="projects__title fade-in">Projects</h2>
+        <div class="projects__grid">
+          <article class="projects__card fade-in">
+            <h3 class="projects__card-title">Project 01</h3>
+            <p class="projects__card-desc">
+              プロジェクトの説明文が入ります。制作背景や工夫したポイントなどを記載してください。
+            </p>
+            <div class="projects__card-tech">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <a
+              href="#"
+              class="projects__card-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </article>
+          <article class="projects__card fade-in">
+            <h3 class="projects__card-title">Project 02</h3>
+            <p class="projects__card-desc">
+              プロジェクトの説明文が入ります。制作背景や工夫したポイントなどを記載してください。
+            </p>
+            <div class="projects__card-tech">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <a
+              href="#"
+              class="projects__card-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </article>
+          <article class="projects__card fade-in">
+            <h3 class="projects__card-title">Project 03</h3>
+            <p class="projects__card-desc">
+              プロジェクトの説明文が入ります。制作背景や工夫したポイントなどを記載してください。
+            </p>
+            <div class="projects__card-tech">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <a
+              href="#"
+              class="projects__card-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
